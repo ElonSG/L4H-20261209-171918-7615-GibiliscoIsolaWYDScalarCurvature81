@@ -11,6 +11,7 @@ For faithful qubits, the scalar curvature of every Wigner–Yanase–Dyson (WYD)
 - The one-small-eigenvalue result gives a threshold uniform in $1\le p\le\infty$ at fixed dimension and fixed ratio bound on the other eigenvalues. Its limiting spectra have rank $n-1$. Separate estimates at BKM and Wigner–Yanase supply the uniformity. A qubit derivative estimate extends the near-pure qutrit sector to any prescribed finite ratio bound on the two small eigenvalues, also uniformly in parameter. [Fixed-parameter proof](WYDSingleSmall.md) · [Parameter-uniform proof](WYDSingleSmallUniform.md) · [Both qubit partial derivatives](WYDQubitPartials.md)
 
 - At the dual parameters $p=3$ and $p=3/2$, proportional equalization strictly increases curvature at every positive spectrum with two distinct values and arbitrary multiplicities. The companion checks the multiplicities, rational curvature profile and sign of its derivative. [Two-value proof](WYDTwoValues.md) · [Lean lemmas](WYDTwoValues.lean)
+- The same two-value comparison holds on open intervals about those two parameters, uniformly in the dimension, multiplicities and positive ratio. [Parameter neighborhoods](WYDTwoValueNeighborhood.md) · [Lean derivative identities](WYDTwoValueNeighborhood.lean)
 
 ## Reproduce the Lean checks
 
@@ -20,6 +21,6 @@ From this directory, run
 sh replay.sh /path/to/prepared/topic/lean/environment
 ~~~
 
-The supplied directory must contain the dependencies of the topic's pinned Lean 4.35.0 environment. The script compares its three lock files against the original topic environment, verifies the frozen target digest, elaborates the target and twelve Lean modules in an empty directory and invokes the Lean kernel checker. Warnings are treated as errors.
+The supplied directory must contain the dependencies of the topic's pinned Lean 4.35.0 environment. The script compares its three lock files against the original topic environment, verifies the frozen target digest, elaborates the target and thirteen Lean modules in an empty directory and invokes the Lean kernel checker. Warnings are treated as errors.
 
 The Codex GPT-6 literature agent developed the curvature proofs, checked the literature and the frozen statement, and formalized the Hessian, radial and target-audit lemmas. The Codex GPT-6 coordinator independently checked the written arguments, formalized the tangential comparison and assembled the source replay. The original additions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
