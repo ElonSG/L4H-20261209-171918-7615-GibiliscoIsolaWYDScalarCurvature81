@@ -24,14 +24,14 @@ cp "$target" "$source_dir"/WYDCenter.lean "$source_dir"/WYDComparison.lean \
     "$source_dir"/WYDKernelBarrier.lean "$source_dir"/WYDBoundaryModel.lean \
     "$source_dir"/WYDSector.lean "$source_dir"/WYDSingleSmall.lean \
     "$source_dir"/WYDQubitPartialModel.lean "$source_dir"/WYDQubitPartials.lean \
-    "$source_dir"/WYDSingleSmallUniform.lean "$work_dir/"
+    "$source_dir"/WYDSingleSmallUniform.lean "$source_dir"/WYDTwoValues.lean "$work_dir/"
 cd "$lean_env"
 lake env sh -ec '
     export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"
     lean --version
     for module in Target WYDTargetAudit WYDCenter WYDQubit WYDComparison \
         WYDKernelBarrier WYDBoundaryModel WYDSector WYDSingleSmall \
-        WYDQubitPartialModel WYDQubitPartials WYDSingleSmallUniform; do
+        WYDQubitPartialModel WYDQubitPartials WYDSingleSmallUniform WYDTwoValues; do
         lean --root="$1" --trust=0 -DwarningAsError=true \
             -o "$1/$module.olean" "$1/$module.lean"
         leanchecker -v "$module"
