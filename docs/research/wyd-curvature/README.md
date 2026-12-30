@@ -1,0 +1,19 @@
+# Wigner–Yanase–Dyson scalar curvature under mixing
+
+For faithful qubits, the scalar curvature of every Wigner–Yanase–Dyson (WYD) metric increases strictly with mixing of distinct spectra, except for the Wigner–Yanase metric, whose curvature is constant. The argument independently recovers the known qubit result at the logarithmic Bogoliubov–Kubo–Mori endpoint. In arbitrary dimension the same comparison holds in one relative neighborhood of the uniform spectrum, with radius independent of the dimension and metric. The comparison for unrestricted spectra in dimension three and higher remains open. These results concern part of [Gibilisco–Isola Conjecture 8.1](https://arxiv.org/pdf/math-ph/0407007v2#page=14) at the [frozen topic target](../../../lean/targets/proposition/Target.lean).
+
+- [Qubit argument](Qubit.md) derives the strict comparison from the warped metric. The Lean companion verifies the algebraic radial identity, the scaled hyperbolic cotangent bounds, and the passage from radial to tangential curvature by Cauchy's mean value theorem. [Radial Lean lemmas](WYDQubit.lean) · [Tangential Lean lemmas](WYDComparison.lean)
+- [Uniform-neighborhood argument](WYDCenter.md) computes the spectral Hessian and obtains a common radius by smoothness and compactness. The Lean companion verifies the coefficient identities, the triple-sum cancellation, and the Hessian error margin. [Hessian Lean lemmas](WYDCenter.lean)
+- The target audit imports the exact frozen proposition. It checks the qubit mixing order, the radius range, and the WYD kernel diagonal for $p>1$. The identification of the geometric quantities with the frozen curvature and the resulting monotonicity statements are given by the written arguments. [Target audit](WYDTargetAudit.lean)
+
+## Reproduce the Lean checks
+
+From this directory, run
+
+~~~sh
+sh replay.sh /path/to/prepared/topic/lean/environment
+~~~
+
+The supplied directory must contain the dependencies of the topic's pinned Lean 4.35.0 environment. The script compares its three lock files against the original topic environment, verifies the frozen target digest, elaborates the target and four Lean modules in an empty directory and invokes the Lean kernel checker. Warnings are treated as errors.
+
+The Codex GPT-6 literature agent developed the curvature proofs, checked the literature and the frozen statement, and formalized the Hessian, radial and target-audit lemmas. The Codex GPT-6 coordinator independently checked the written arguments, formalized the tangential comparison and assembled the source replay. The original additions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
